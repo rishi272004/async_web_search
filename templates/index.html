@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Web Search Assistant</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #d0eaff, #f9f9ff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .search-container {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 18px;
+        }
+        .search-box button {
+            background: linear-gradient(90deg, #007bff, #00c6ff);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+        }
+        .answer-card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease;
+        }
+        .source-card {
+            transition: all 0.3s ease;
+        }
+        .source-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <h1 class="fw-bold mb-4"><i class="fas fa-search"></i> AI Web Search Assistant</h1>
+
+    <!-- Search Bar -->
+    <form class="search-box" method="POST">
+        <input type="text" name="query" placeholder="Ask me anything..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- AI Answer -->
+    {% if answer %}
+    <div class="answer-card mt-4">
+        <h5 class="text-success fw-bold"><i class="fas fa-check-circle"></i> AI's Final Answer</h5>
+        <p class="mb-0">{{ answer }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Sources -->
+    {% if sources %}
+    <h4 class="mt-5 mb-3"><i class="fas fa-newspaper"></i> Top Search Sources</h4>
+    <div class="row">
+        {% for r in sources %}
+        <div class="col-md-6 mb-4">
+            <div class="card source-card h-100">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">{{ r.title }}</h6>
+                    <p class="card-text">{{ r.snippet }}</p>
+                    <a href="{{ r.link }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-external-link-alt"></i> Read More
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
